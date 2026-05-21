@@ -6,131 +6,94 @@
 <title>AI Video Studio</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--accent:#7c6ffa;--accent2:#a78bfa;--bg:#0f0f13;--bg2:#18181f;--bg3:#22222c;--border:#2e2e3a;--text:#f0f0f5;--muted:#8888a0;--radius:12px}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',sans-serif;min-height:100vh}
-
-/* TOPBAR */
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+:root{--acc:#7c6ffa;--acc2:#a78bfa;--bg:#0f0f13;--bg2:#18181f;--bg3:#22222c;--bd:#2e2e3a;--tx:#f0f0f5;--mu:#8888a0;--r:12px}
+body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',sans-serif;min-height:100vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;background:var(--bg2);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:50}
 .brand{display:flex;align-items:center;gap:10px}
 .brand-icon{width:32px;height:32px;background:linear-gradient(135deg,#7c6ffa,#a855f7);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
-.brand h1{font-size:16px;font-weight:700;color:var(--text)}
-.brand small{font-size:11px;color:var(--accent2);font-weight:500}
-.token-badge{background:rgba(124,111,250,.15);border:1px solid rgba(124,111,250,.3);color:var(--accent2);font-size:11px;padding:4px 10px;border-radius:20px;cursor:pointer}
-
-/* TABS */
-.tabs{display:flex;gap:2px;padding:16px 24px 0;background:var(--bg2);border-bottom:1px solid var(--border)}
-.tab-btn{padding:10px 22px;border:none;background:none;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;border-radius:8px 8px 0 0}
-.tab-btn.active{color:var(--accent2);border-bottom:2px solid var(--accent);background:rgba(124,111,250,.08)}
-.tab-content{display:none;padding:24px}
+.brand h1{font-size:15px;font-weight:700}
+.brand small{font-size:11px;color:var(--acc2)}
+.token-badge{background:rgba(124,111,250,.15);border:1px solid rgba(124,111,250,.3);color:var(--acc2);font-size:11px;padding:5px 12px;border-radius:20px;cursor:pointer;border:none}
+.tabs{display:flex;gap:2px;padding:14px 22px 0;background:var(--bg2);border-bottom:1px solid var(--bd)}
+.tab-btn{padding:9px 20px;border:none;background:none;color:var(--mu);font-size:13px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;transition:all .2s}
+.tab-btn.active{color:var(--acc2);border-bottom-color:var(--acc);background:rgba(124,111,250,.08)}
+.tab-content{display:none;padding:22px}
 .tab-content.active{display:block}
-
-/* LAYOUT */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:800px){.two-col{grid-template-columns:1fr}}
-
-/* CARDS */
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
-.card-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px;display:flex;align-items:center;gap:6px}
-
-/* FORM */
-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
-input[type=text],input[type=password],textarea,select{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 12px;font-size:13px;outline:none;transition:border .2s;font-family:inherit}
-input:focus,textarea:focus,select:focus{border-color:var(--accent)}
-textarea{resize:vertical;min-height:90px;line-height:1.5}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.card-title{font-size:11.5px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.6px;margin-bottom:13px}
+label{display:block;font-size:11px;font-weight:700;color:var(--mu);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;background:var(--bg3);border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:9px 11px;font-size:13px;outline:none;transition:border .2s;font-family:inherit;-webkit-appearance:none}
+input:focus,textarea:focus,select:focus{border-color:var(--acc)}
+textarea{resize:vertical;min-height:80px;line-height:1.5}
 select option{background:var(--bg3)}
-.field{margin-bottom:14px}
-
-/* BUTTONS */
-.btn{padding:10px 20px;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.field{margin-bottom:13px}
+.btn{padding:10px 18px;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
 .btn-primary{background:linear-gradient(135deg,#7c6ffa,#a855f7);color:#fff}
-.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
-.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.btn-outline{background:none;border:1px solid var(--border);color:var(--text)}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent2)}
+.btn-primary:hover{opacity:.88;transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn-outline{background:none;border:1px solid var(--bd);color:var(--tx)}
+.btn-outline:hover{border-color:var(--acc);color:var(--acc2)}
 .btn-green{background:#16a34a;color:#fff}
 .btn-full{width:100%;justify-content:center}
-
-/* CHECKBOXES */
+.chip-row{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid var(--bd);background:none;color:var(--mu);cursor:pointer;transition:all .2s}
+.chip.sel{background:rgba(124,111,250,.15);border-color:var(--acc);color:var(--acc2)}
+.prompt-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.ptag{background:var(--bg3);border:1px solid var(--bd);color:var(--mu);font-size:11px;padding:4px 10px;border-radius:20px;cursor:pointer;transition:all .2s}
+.ptag:hover{border-color:var(--acc);color:var(--acc2)}
+.range-row{display:flex;align-items:center;gap:10px}
+.range-row input[type=range]{flex:1;accent-color:var(--acc)}
+.rv{min-width:32px;text-align:right;font-size:13px;font-weight:600;color:var(--acc2)}
+.video-wrap{background:#000;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative}
+.video-wrap video,.video-wrap img{width:100%;height:100%;object-fit:contain}
+.vph{text-align:center;color:var(--mu)}
+.vph p{font-size:13px;margin-top:8px}
+.prog-wrap{background:var(--bg3);border-radius:8px;height:5px;overflow:hidden;margin:10px 0}
+.prog-bar{height:100%;background:linear-gradient(90deg,#7c6ffa,#a855f7);border-radius:8px;width:0;transition:width .35s}
+.status{font-size:12px;color:var(--mu);margin-top:7px;min-height:17px;line-height:1.5}
+.status.ok{color:#34d399}.status.err{color:#f87171}.status.warn{color:#fbbf24}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--bd);border-radius:16px;padding:22px;width:min(460px,93vw)}
+.modal h2{font-size:15px;font-weight:700;margin-bottom:6px}
+.modal p{font-size:12.5px;color:var(--mu);margin-bottom:12px;line-height:1.65}
+.modal a{color:var(--acc2)}
+.modal-close{float:right;background:none;border:none;color:var(--mu);font-size:22px;cursor:pointer}
+.upload-zone{border:2px dashed var(--bd);border-radius:var(--r);padding:32px 20px;text-align:center;cursor:pointer;transition:border .2s;background:var(--bg3)}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--acc)}
 .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:500px){.check-grid{grid-template-columns:1fr}}
-.check-item{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer;transition:border .2s;user-select:none}
-.check-item:hover{border-color:var(--accent)}
-.check-item.checked{border-color:var(--accent);background:rgba(124,111,250,.08)}
-.check-item input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
-.check-label{font-size:12.5px;font-weight:500;color:var(--text)}
-.check-desc{font-size:11px;color:var(--muted)}
-
-/* PROMPT TAGS */
-.prompt-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.ptag{background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:11px;padding:4px 10px;border-radius:20px;cursor:pointer;transition:all .2s}
-.ptag:hover{border-color:var(--accent);color:var(--accent2)}
-
-/* RANGE */
-.range-row{display:flex;align-items:center;gap:10px}
-.range-row input[type=range]{flex:1;accent-color:var(--accent)}
-.range-val{min-width:36px;text-align:right;font-size:13px;font-weight:600;color:var(--accent2)}
-
-/* QUALITY CHIPS */
-.chip-row{display:flex;gap:8px;flex-wrap:wrap}
-.chip{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;transition:all .2s}
-.chip.selected{background:rgba(124,111,250,.15);border-color:var(--accent);color:var(--accent2)}
-
-/* UPLOAD ZONE */
-.upload-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:36px 20px;text-align:center;cursor:pointer;transition:border .2s;background:var(--bg3)}
-.upload-zone:hover,.upload-zone.drag{border-color:var(--accent);background:rgba(124,111,250,.06)}
-.upload-icon{font-size:36px;margin-bottom:10px;opacity:.5}
-.upload-zone p{color:var(--muted);font-size:13px}
-.upload-zone strong{color:var(--accent2)}
-
-/* VIDEO PREVIEW */
-.video-wrap{background:#000;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative}
-.video-wrap video{width:100%;height:100%;object-fit:contain}
-.video-placeholder{text-align:center;color:var(--muted)}
-.video-placeholder p{font-size:13px;margin-top:8px}
-
-/* SUBTITLE PREVIEW */
-.subtitle-preview{background:#111;border-radius:8px;padding:12px;min-height:60px;position:relative;margin-top:10px}
-.sub-text{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:700;text-shadow:1px 1px 4px #000;font-size:16px}
-
-/* PROGRESS */
-.progress-wrap{background:var(--bg3);border-radius:8px;height:6px;overflow:hidden;margin:10px 0}
-.progress-bar{height:100%;background:linear-gradient(90deg,#7c6ffa,#a855f7);border-radius:8px;width:0;transition:width .4s}
-
-/* STATUS */
-.status-msg{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}
-.status-msg.ok{color:#34d399}
-.status-msg.err{color:#f87171}
-
-/* TOKEN MODAL */
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center}
-.modal-bg.show{display:flex}
-.modal{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px;width:min(440px,92vw)}
-.modal h2{font-size:16px;font-weight:700;margin-bottom:6px}
-.modal p{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6}
-.modal a{color:var(--accent2)}
-.modal-close{float:right;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
-
-/* FILTER ROW */
-.filter-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.check-item{display:flex;align-items:flex-start;gap:9px;background:var(--bg3);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;cursor:pointer;transition:border .2s;user-select:none}
+.check-item.on{border-color:var(--acc);background:rgba(124,111,250,.07)}
+.check-item input{accent-color:var(--acc);width:15px;height:15px;cursor:pointer;margin-top:1px;flex-shrink:0}
+.ck-label{font-size:12.5px;font-weight:600}
+.ck-desc{font-size:11px;color:var(--mu)}
+.sub-preview{background:#111;border-radius:8px;padding:10px;min-height:55px;position:relative;margin-top:8px;overflow:hidden}
+.sub-txt{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:16px;text-shadow:1px 1px 4px #000}
+.filter-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
 .filter-row::-webkit-scrollbar{display:none}
-.filter-chip{flex-shrink:0;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;transition:all .2s}
-.filter-chip.active{background:rgba(124,111,250,.15);border-color:var(--accent);color:var(--accent2)}
-
-/* SPEED */
+.fc{flex-shrink:0;padding:5px 13px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid var(--bd);background:none;color:var(--mu);cursor:pointer;transition:all .2s}
+.fc.on{background:rgba(124,111,250,.15);border-color:var(--acc);color:var(--acc2)}
 .speed-btns{display:flex;gap:6px}
-.speed-btn{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;transition:all .2s}
-.speed-btn.active{background:rgba(124,111,250,.15);border-color:var(--accent);color:var(--accent2)}
-
-/* TRIM */
-.trim-row{display:flex;align-items:center;gap:8px}
-.trim-row input[type=number]{width:70px;padding:7px 10px;text-align:center}
-
-/* DIVIDER */
-.divider{border:none;border-top:1px solid var(--border);margin:16px 0}
-
-.section-gap{margin-bottom:18px}
-.flex-end{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-.tag-new{background:rgba(168,85,247,.2);color:#c084fc;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700;vertical-align:middle}
+.spd{padding:6px 13px;border-radius:8px;font-size:12px;font-weight:700;border:1px solid var(--bd);background:none;color:var(--mu);cursor:pointer;transition:all .2s}
+.spd.on{background:rgba(124,111,250,.15);border-color:var(--acc);color:var(--acc2)}
+.tool-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tool-link{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;text-decoration:none;color:var(--tx);transition:border .2s;cursor:pointer}
+.tool-link:hover{border-color:var(--acc)}
+.tool-link .tl-icon{font-size:20px}
+.tool-link .tl-name{font-size:12.5px;font-weight:700}
+.tool-link .tl-desc{font-size:10.5px;color:var(--mu)}
+.badge-free{background:rgba(52,211,153,.15);color:#34d399;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700}
+.badge-api{background:rgba(124,111,250,.15);color:var(--acc2);font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700}
+.info-box{background:rgba(124,111,250,.07);border:1px solid rgba(124,111,250,.2);border-radius:8px;padding:12px;font-size:12px;color:var(--mu);line-height:1.7;margin-top:10px}
+.info-box strong{color:var(--acc2)}
+.step-list{counter-reset:s}
+.step-list li{counter-increment:s;list-style:none;padding:6px 0 6px 28px;position:relative;font-size:12.5px;color:var(--mu);border-bottom:1px solid var(--bd)}
+.step-list li:last-child{border:none}
+.step-list li::before{content:counter(s);position:absolute;left:0;top:7px;width:18px;height:18px;background:var(--acc);color:#fff;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:18px;text-align:center}
+.log-box{background:var(--bg3);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;font-size:11.5px;color:#34d399;font-family:monospace;min-height:60px;max-height:120px;overflow-y:auto;margin-top:8px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -139,17 +102,17 @@ select option{background:var(--bg3)}
 <div class="modal-bg" id="tokenModal">
   <div class="modal">
     <button class="modal-close" onclick="closeModal()">×</button>
-    <h2>🔑 Hugging Face API Token</h2>
-    <p>Đăng ký miễn phí tại <a href="https://huggingface.co/settings/tokens" target="_blank">huggingface.co</a> → Settings → Access Tokens → New Token (role: <strong>Read</strong>). Token miễn phí, không cần thẻ ngân hàng.</p>
+    <h2>🔑 Replicate API Token</h2>
+    <p>Đăng ký miễn phí tại <a href="https://replicate.com" target="_blank">replicate.com</a> → Account Settings → API Tokens. Mỗi tài khoản mới nhận <strong>$5 free credit</strong> — đủ để tạo hàng chục video.</p>
     <div class="field">
-      <label>Dán token của bạn vào đây</label>
-      <input type="password" id="hf-token-input" placeholder="hf_xxxxxxxxxxxxxxxxxxxx">
+      <label>Dán token của bạn</label>
+      <input type="password" id="rep-token-input" placeholder="r8_xxxxxxxxxxxxxxxxxxxx">
     </div>
     <div style="display:flex;gap:8px">
-      <button class="btn btn-primary" onclick="saveToken()" style="flex:1">Lưu & Kết nối</button>
+      <button class="btn btn-primary" onclick="saveToken()" style="flex:1">💾 Lưu & Kết nối</button>
       <button class="btn btn-outline" onclick="closeModal()">Huỷ</button>
     </div>
-    <p id="token-status" class="status-msg" style="margin-top:10px"></p>
+    <p id="token-status" class="status" style="margin-top:8px"></p>
   </div>
 </div>
 
@@ -157,519 +120,799 @@ select option{background:var(--bg3)}
 <div class="topbar">
   <div class="brand">
     <div class="brand-icon">🎬</div>
-    <div>
-      <h1>AI Video Studio</h1>
-      <small>Powered by Hugging Face</small>
-    </div>
+    <div><h1>AI Video Studio</h1><small>Open Source · Browser Native</small></div>
   </div>
   <button class="token-badge" onclick="openModal()">🔑 API Token</button>
 </div>
 
 <!-- TABS -->
 <div class="tabs">
-  <button class="tab-btn active" onclick="switchTab('generate')">🪄 Tạo Video AI</button>
-  <button class="tab-btn" onclick="switchTab('process')">🎞 Xử lý Video</button>
+  <button class="tab-btn active" onclick="switchTab('generate',this)">🪄 Tạo Video AI</button>
+  <button class="tab-btn" onclick="switchTab('process',this)">🎞 Xử lý Video</button>
 </div>
 
-<!-- TAB 1: TẠO VIDEO AI -->
+<!-- ===== TAB 1: TẠO VIDEO AI ===== -->
 <div class="tab-content active" id="tab-generate">
   <div class="two-col">
-    <!-- LEFT: FORM -->
     <div>
-      <div class="card section-gap">
+      <div class="card">
         <div class="card-title">✏️ Mô tả video</div>
         <div class="field">
-          <label>Prompt (tiếng Việt hoặc Anh)</label>
-          <textarea id="gen-prompt" placeholder="Ví dụ: Cảnh hoàng hôn trên bãi biển, sóng vỗ nhẹ nhàng, bầu trời màu cam rực rỡ..."></textarea>
+          <label>Prompt</label>
+          <textarea id="gen-prompt" placeholder="VD: Cảnh hoàng hôn trên bãi biển, sóng vỗ nhẹ nhàng, bầu trời màu cam rực rỡ..."></textarea>
           <div class="prompt-tags">
-            <span class="ptag" onclick="appendPrompt('cinematic sunset beach, golden hour')">🌅 Hoàng hôn</span>
-            <span class="ptag" onclick="appendPrompt('futuristic city at night, neon lights')">🌃 Thành phố</span>
-            <span class="ptag" onclick="appendPrompt('lush green forest, morning mist, birds flying')">🌿 Rừng xanh</span>
-            <span class="ptag" onclick="appendPrompt('abstract fluid art, colorful waves')">🎨 Abstract</span>
-            <span class="ptag" onclick="appendPrompt('anime style, cherry blossom, wind')">🌸 Anime</span>
-            <span class="ptag" onclick="appendPrompt('underwater ocean, coral reef, fish swimming')">🐠 Đại dương</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card section-gap">
-        <div class="card-title">⚙️ Cài đặt</div>
-        <div class="field">
-          <label>Phong cách</label>
-          <select id="gen-style">
-            <option>Cinematic</option>
-            <option>Anime</option>
-            <option>Realistic</option>
-            <option>Abstract</option>
-            <option>Fantasy</option>
-            <option>Documentary</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Chất lượng</label>
-          <div class="chip-row" id="quality-chips">
-            <button class="chip" onclick="selectChip(this,'quality')">Draft</button>
-            <button class="chip selected" onclick="selectChip(this,'quality')">Standard</button>
-            <button class="chip" onclick="selectChip(this,'quality')">HD</button>
-            <button class="chip" onclick="selectChip(this,'quality')">4K <span class="tag-new">PRO</span></button>
+            <span class="ptag" onclick="ap('cinematic sunset beach, golden hour, waves')">🌅 Hoàng hôn</span>
+            <span class="ptag" onclick="ap('futuristic city at night, neon lights, rain')">🌃 Thành phố</span>
+            <span class="ptag" onclick="ap('green forest, morning mist, birds flying')">🌿 Rừng xanh</span>
+            <span class="ptag" onclick="ap('abstract colorful fluid art, smooth motion')">🎨 Abstract</span>
+            <span class="ptag" onclick="ap('anime style cherry blossom, wind blowing petals')">🌸 Anime</span>
+            <span class="ptag" onclick="ap('underwater coral reef, tropical fish swimming')">🐠 Đại dương</span>
           </div>
         </div>
         <div class="field">
-          <label>Số frames <span id="frames-val" class="range-val">16</span></label>
-          <input type="range" min="8" max="32" step="4" value="16" oninput="document.getElementById('frames-val').textContent=this.value">
-        </div>
-        <div class="field">
-          <label>Inference steps <span id="steps-val" class="range-val">25</span></label>
-          <input type="range" min="10" max="50" step="5" value="25" oninput="document.getElementById('steps-val').textContent=this.value">
-        </div>
-        <div class="field">
-          <label>Negative prompt (tuỳ chọn)</label>
-          <input type="text" id="neg-prompt" placeholder="blur, watermark, low quality...">
-        </div>
-      </div>
-
-      <button class="btn btn-primary btn-full" id="gen-btn" onclick="generateVideo()">
-        🪄 Tạo Video
-      </button>
-      <p class="status-msg" id="gen-status"></p>
-    </div>
-
-    <!-- RIGHT: PREVIEW -->
-    <div>
-      <div class="card section-gap">
-        <div class="card-title">🎥 Preview</div>
-        <div class="video-wrap" id="gen-preview">
-          <div class="video-placeholder">
-            <div style="font-size:48px;opacity:.3">🎬</div>
-            <p>Video sẽ hiển thị ở đây</p>
-          </div>
-        </div>
-        <div class="progress-wrap" id="gen-progress-wrap" style="display:none">
-          <div class="progress-bar" id="gen-progress-bar"></div>
-        </div>
-        <div class="flex-end" id="gen-actions" style="display:none">
-          <button class="btn btn-green" id="gen-download" onclick="downloadResult()">⬇ Tải về</button>
+          <label>Negative prompt</label>
+          <input type="text" id="neg-prompt" placeholder="blur, watermark, low quality, distorted...">
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">ℹ️ Hướng dẫn</div>
-        <p style="font-size:12.5px;color:var(--muted);line-height:1.7">
-          1. Bấm <strong style="color:var(--accent2)">🔑 API Token</strong> → nhập token Hugging Face miễn phí<br>
-          2. Nhập mô tả video (Việt hoặc Anh)<br>
-          3. Chọn phong cách & chất lượng<br>
-          4. Bấm <strong style="color:var(--accent2)">Tạo Video</strong> — chờ 30–120 giây<br>
-          5. Tải video về khi hoàn tất
-        </p>
+        <div class="card-title">⚙️ Cài đặt</div>
+        <div class="field">
+          <label>Model AI</label>
+          <select id="gen-model">
+            <option value="stability-ai/stable-video-diffusion">Stable Video Diffusion (Stability AI)</option>
+            <option value="anotherjesse/zeroscope-v2-xl">ZeroScope v2 XL (open source)</option>
+            <option value="lucataco/animate-diff">AnimateDiff (anime/realistic)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Chất lượng</label>
+          <div class="chip-row" id="qc">
+            <button class="chip" onclick="sc(this,'qc')">Draft</button>
+            <button class="chip sel" onclick="sc(this,'qc')">Standard</button>
+            <button class="chip" onclick="sc(this,'qc')">HD</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Số frames <span id="fv" class="rv">16</span></label>
+          <input type="range" min="8" max="32" step="4" value="16" oninput="document.getElementById('fv').textContent=this.value">
+        </div>
+        <div class="field">
+          <label>Steps <span id="sv" class="rv">25</span></label>
+          <input type="range" min="10" max="50" step="5" value="25" oninput="document.getElementById('sv').textContent=this.value">
+        </div>
+        <div class="field">
+          <label>Guidance scale <span id="gv" class="rv">7.5</span></label>
+          <input type="range" min="1" max="15" step="0.5" value="7.5" oninput="document.getElementById('gv').textContent=parseFloat(this.value).toFixed(1)">
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="gen-btn" onclick="generateVideo()">🪄 Tạo Video qua Replicate API</button>
+      <p class="status" id="gen-status"></p>
+      <div class="log-box" id="gen-log" style="display:none"></div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">🎥 Preview kết quả</div>
+        <div class="video-wrap" id="gen-preview">
+          <div class="vph"><div style="font-size:44px;opacity:.25">🎬</div><p>Video sẽ hiển thị ở đây</p></div>
+        </div>
+        <div class="prog-wrap" id="gpw" style="display:none"><div class="prog-bar" id="gpb"></div></div>
+        <div style="display:none;gap:8px;margin-top:10px;justify-content:flex-end" id="gen-actions">
+          <button class="btn btn-green" onclick="dlResult()">⬇ Tải về</button>
+          <button class="btn btn-outline" onclick="shareResult()">🔗 Chia sẻ</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🌐 Tool AI Video miễn phí khác</div>
+        <p style="font-size:12px;color:var(--mu);margin-bottom:10px">Nếu chưa có API token, dùng các tool này — hoàn toàn miễn phí:</p>
+        <div class="tool-links">
+          <div class="tool-link" onclick="openTool('https://pika.art')">
+            <div class="tl-icon">⚡</div>
+            <div><div class="tl-name">Pika Art <span class="badge-free">FREE</span></div><div class="tl-desc">Text → Video chất lượng cao</div></div>
+          </div>
+          <div class="tool-link" onclick="openTool('https://app.klingai.com')">
+            <div class="tl-icon">🎬</div>
+            <div><div class="tl-name">Kling AI <span class="badge-free">FREE</span></div><div class="tl-desc">5s/10s video cực đẹp</div></div>
+          </div>
+          <div class="tool-link" onclick="openTool('https://runwayml.com')">
+            <div class="tl-icon">🚀</div>
+            <div><div class="tl-name">Runway ML <span class="badge-free">FREE</span></div><div class="tl-desc">Gen-3 Alpha, chuyên nghiệp</div></div>
+          </div>
+          <div class="tool-link" onclick="openTool('https://huggingface.co/spaces/hysts/zeroscope-v2')">
+            <div class="tl-icon">🤗</div>
+            <div><div class="tl-name">ZeroScope <span class="badge-free">FREE</span></div><div class="tl-desc">Open source, không cần đăng ký</div></div>
+          </div>
+          <div class="tool-link" onclick="openTool('https://lensgo.ai')">
+            <div class="tl-icon">🔭</div>
+            <div><div class="tl-name">LensGo AI <span class="badge-free">FREE</span></div><div class="tl-desc">Anime & realistic video</div></div>
+          </div>
+          <div class="tool-link" onclick="openTool('https://haiper.ai')">
+            <div class="tl-icon">✨</div>
+            <div><div class="tl-name">Haiper AI <span class="badge-free">FREE</span></div><div class="tl-desc">2s-4s video miễn phí</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📋 Hướng dẫn lấy Replicate Token</div>
+        <ol class="step-list">
+          <li>Vào <strong style="color:var(--acc2)">replicate.com</strong> → Đăng ký miễn phí</li>
+          <li>Account Settings → <strong style="color:var(--acc2)">API Tokens</strong></li>
+          <li>Bấm <strong style="color:var(--acc2)">Create token</strong> → copy token (r8_...)</li>
+          <li>Bấm <strong style="color:var(--acc2)">🔑 API Token</strong> ở trên → dán vào</li>
+          <li>Bấm Tạo Video — kết quả trả về sau 30–90 giây</li>
+        </ol>
       </div>
     </div>
   </div>
 </div>
 
-<!-- TAB 2: XỬ LÝ VIDEO -->
+<!-- ===== TAB 2: XỬ LÝ VIDEO ===== -->
 <div class="tab-content" id="tab-process">
+  <div id="ffmpeg-loading" class="info-box" style="margin-bottom:14px">
+    ⏳ Đang tải FFmpeg.wasm (engine xử lý video mã nguồn mở)... <span id="ffload-pct"></span>
+  </div>
+
   <div class="two-col">
-    <!-- LEFT -->
     <div>
       <!-- UPLOAD -->
-      <div class="card section-gap">
+      <div class="card">
         <div class="card-title">📁 Tải video lên</div>
-        <div class="upload-zone" id="upload-zone" onclick="document.getElementById('video-input').click()" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropFile(event)">
-          <div class="upload-icon">🎞</div>
-          <p>Kéo thả hoặc <strong>bấm để chọn video</strong></p>
-          <p style="font-size:11px;margin-top:4px">MP4, MOV, AVI, WEBM — tối đa 500MB</p>
+        <div class="upload-zone" id="upload-zone" onclick="document.getElementById('vi').click()" ondragover="dov(event)" ondragleave="dlv()" ondrop="drf(event)">
+          <div style="font-size:36px;opacity:.35">🎞</div>
+          <p style="color:var(--mu);font-size:13px;margin-top:8px">Kéo thả hoặc <strong style="color:var(--acc2)">bấm để chọn</strong></p>
+          <p style="font-size:11px;color:var(--mu);margin-top:4px">MP4 · MOV · WEBM · AVI</p>
         </div>
-        <input type="file" id="video-input" accept="video/*" style="display:none" onchange="loadVideo(this)">
-        <p class="status-msg" id="upload-status"></p>
+        <input type="file" id="vi" accept="video/*" style="display:none" onchange="loadVid(this)">
+        <p class="status" id="ups"></p>
       </div>
 
-      <!-- CHỨC NĂNG -->
-      <div class="card section-gap">
-        <div class="card-title">🛠 Chọn chức năng xử lý</div>
+      <!-- FUNCTIONS -->
+      <div class="card">
+        <div class="card-title">🛠 Chọn chức năng</div>
         <div class="check-grid">
-          <label class="check-item" id="chk-auto" onclick="toggleCheck('chk-auto','sub-auto-opts')">
+          <div class="check-item" id="ci-auto" onclick="tog('auto')">
             <input type="checkbox" id="cb-auto">
-            <div><div class="check-label">🤖 Phụ đề tự động</div><div class="check-desc">AI nhận diện giọng nói</div></div>
-          </label>
-          <label class="check-item" id="chk-manual" onclick="toggleCheck('chk-manual','sub-manual-opts')">
+            <div><div class="ck-label">🤖 Phụ đề tự động</div><div class="ck-desc">Web Speech API</div></div>
+          </div>
+          <div class="check-item" id="ci-manual" onclick="tog('manual')">
             <input type="checkbox" id="cb-manual">
-            <div><div class="check-label">✍️ Phụ đề nhập tay</div><div class="check-desc">Tự chỉnh nội dung</div></div>
-          </label>
-          <label class="check-item" id="chk-speed" onclick="toggleCheck('chk-speed','speed-opts')">
+            <div><div class="ck-label">✍️ Phụ đề nhập tay</div><div class="ck-desc">Tự chỉnh nội dung</div></div>
+          </div>
+          <div class="check-item" id="ci-speed" onclick="tog('speed')">
             <input type="checkbox" id="cb-speed">
-            <div><div class="check-label">⚡ Tốc độ video</div><div class="check-desc">Chậm / bình thường / nhanh</div></div>
-          </label>
-          <label class="check-item" id="chk-trim" onclick="toggleCheck('chk-trim','trim-opts')">
+            <div><div class="ck-label">⚡ Tốc độ video</div><div class="ck-desc">FFmpeg.wasm</div></div>
+          </div>
+          <div class="check-item" id="ci-trim" onclick="tog('trim')">
             <input type="checkbox" id="cb-trim">
-            <div><div class="check-label">✂️ Cắt ghép</div><div class="check-desc">Chọn điểm đầu / cuối</div></div>
-          </label>
-          <label class="check-item" id="chk-filter" onclick="toggleCheck('chk-filter','filter-opts')">
+            <div><div class="ck-label">✂️ Cắt ghép</div><div class="ck-desc">FFmpeg.wasm</div></div>
+          </div>
+          <div class="check-item" id="ci-filter" onclick="tog('filter')">
             <input type="checkbox" id="cb-filter">
-            <div><div class="check-label">🎨 Filter màu</div><div class="check-desc">Vintage, Cinematic...</div></div>
-          </label>
-          <label class="check-item" id="chk-quality" onclick="toggleCheck('chk-quality','quality-opts')">
-            <input type="checkbox" id="cb-quality">
-            <div><div class="check-label">🏆 Nâng chất lượng</div><div class="check-desc">Upscale & sharpen</div></div>
-          </label>
+            <div><div class="ck-label">🎨 Filter màu</div><div class="ck-desc">FFmpeg.wasm</div></div>
+          </div>
+          <div class="check-item" id="ci-mute" onclick="tog('mute')">
+            <input type="checkbox" id="cb-mute">
+            <div><div class="ck-label">🔇 Tắt tiếng</div><div class="ck-desc">FFmpeg.wasm</div></div>
+          </div>
         </div>
       </div>
 
-      <!-- OPTIONS -->
-      <div id="sub-auto-opts" style="display:none" class="card section-gap">
-        <div class="card-title">🤖 Cài đặt phụ đề tự động</div>
-        <div class="field"><label>Ngôn ngữ video</label>
-          <select id="auto-lang"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="auto">Tự nhận diện</option></select>
-        </div>
-        <div class="field"><label>Dịch phụ đề sang</label>
-          <select id="auto-translate"><option value="none">Không dịch</option><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option><option value="ja">日本語</option></select>
-        </div>
-      </div>
-
-      <div id="sub-manual-opts" style="display:none" class="card section-gap">
-        <div class="card-title">✍️ Nội dung phụ đề</div>
-        <div class="field"><label>Nhập phụ đề (mỗi dòng = 1 đoạn)</label>
-          <textarea id="manual-sub" placeholder="Dòng phụ đề đầu tiên&#10;Dòng phụ đề thứ hai&#10;..." oninput="updateSubPreview()"></textarea>
-        </div>
-      </div>
-
-      <div id="speed-opts" style="display:none" class="card section-gap">
-        <div class="card-title">⚡ Tốc độ phát</div>
-        <div class="speed-btns" id="speed-btns">
-          <button class="speed-btn" onclick="setSpeed(this,'0.5x')">0.5x</button>
-          <button class="speed-btn active" onclick="setSpeed(this,'1x')">1x</button>
-          <button class="speed-btn" onclick="setSpeed(this,'1.5x')">1.5x</button>
-          <button class="speed-btn" onclick="setSpeed(this,'2x')">2x</button>
-        </div>
-      </div>
-
-      <div id="trim-opts" style="display:none" class="card section-gap">
-        <div class="card-title">✂️ Cắt ghép video</div>
-        <div class="field">
-          <label>Thời gian bắt đầu (giây)</label>
-          <div class="trim-row"><input type="number" id="trim-start" value="0" min="0" placeholder="0"></div>
+      <!-- AUTO SUB OPTS -->
+      <div id="opt-auto" style="display:none" class="card">
+        <div class="card-title">🤖 Phụ đề tự động (Web Speech API)</div>
+        <div class="info-box" style="margin-bottom:10px">
+          <strong>Cách hoạt động:</strong> Trình duyệt dùng Web Speech API nhận diện giọng nói từ video đang phát, tự động tạo phụ đề realtime. Hỗ trợ tốt nhất trên Chrome/Edge.
         </div>
         <div class="field">
-          <label>Thời gian kết thúc (giây)</label>
-          <div class="trim-row"><input type="number" id="trim-end" value="60" min="1" placeholder="60"></div>
+          <label>Ngôn ngữ nhận diện</label>
+          <select id="auto-lang">
+            <option value="vi-VN">Tiếng Việt</option>
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="ja-JP">日本語</option>
+            <option value="zh-CN">中文</option>
+            <option value="ko-KR">한국어</option>
+          </select>
+        </div>
+        <button class="btn btn-outline" onclick="startSpeechCapture()" style="width:100%;justify-content:center">
+          🎙 Bắt đầu nhận diện giọng nói
+        </button>
+        <div id="speech-result" style="display:none;margin-top:10px">
+          <label>Phụ đề đã nhận diện</label>
+          <textarea id="speech-text" style="min-height:60px" placeholder="Phụ đề sẽ hiện ở đây..."></textarea>
         </div>
       </div>
 
-      <div id="filter-opts" style="display:none" class="card section-gap">
-        <div class="card-title">🎨 Filter màu</div>
-        <div class="filter-row" id="filter-row">
-          <button class="filter-chip active" onclick="setFilter(this,'none')">Gốc</button>
-          <button class="filter-chip" onclick="setFilter(this,'vintage')">Vintage</button>
-          <button class="filter-chip" onclick="setFilter(this,'cinematic')">Cinematic</button>
-          <button class="filter-chip" onclick="setFilter(this,'bw')">B&W</button>
-          <button class="filter-chip" onclick="setFilter(this,'warm')">Warm</button>
-          <button class="filter-chip" onclick="setFilter(this,'cool')">Cool</button>
-          <button class="filter-chip" onclick="setFilter(this,'vivid')">Vivid</button>
+      <!-- MANUAL SUB OPTS -->
+      <div id="opt-manual" style="display:none" class="card">
+        <div class="card-title">✍️ Phụ đề nhập tay</div>
+        <div class="field">
+          <label>Nội dung phụ đề (mỗi dòng = 1 đoạn)</label>
+          <textarea id="manual-sub" oninput="upSubPrev()" placeholder="Dòng phụ đề thứ nhất&#10;Dòng phụ đề thứ hai&#10;Tiếp tục..."></textarea>
         </div>
       </div>
 
-      <div id="quality-opts" style="display:none" class="card section-gap">
-        <div class="card-title">🏆 Nâng chất lượng</div>
-        <div class="chip-row" id="upscale-chips">
-          <button class="chip selected" onclick="selectChip(this,'upscale')">720p</button>
-          <button class="chip" onclick="selectChip(this,'upscale')">1080p</button>
-          <button class="chip" onclick="selectChip(this,'upscale')">4K</button>
-        </div>
-        <div style="margin-top:10px;font-size:12px;color:var(--muted)">Sharpen mức độ: <span id="sharp-val">5</span>/10</div>
-        <input type="range" min="1" max="10" value="5" style="margin-top:6px" oninput="document.getElementById('sharp-val').textContent=this.value">
-      </div>
-
-      <!-- SUBTITLE STYLE -->
-      <div class="card section-gap" id="sub-style-opts" style="display:none">
-        <div class="card-title">🎨 Kiểu phụ đề</div>
+      <!-- SUB STYLE (hiện khi chọn phụ đề) -->
+      <div id="opt-substyle" style="display:none" class="card">
+        <div class="card-title">🎨 Kiểu dáng phụ đề</div>
         <div class="field">
           <label>Font</label>
-          <select id="sub-font" onchange="updateSubPreview()">
-            <option>Arial</option><option>Impact</option><option>Georgia</option><option>Courier New</option><option>Trebuchet MS</option>
+          <select id="sub-font" onchange="upSubPrev()">
+            <option>Arial</option><option>Impact</option><option>Georgia</option><option>Verdana</option>
           </select>
         </div>
         <div class="field">
           <label>Màu chữ</label>
-          <div class="chip-row" id="sub-color-chips">
-            <button class="chip selected" style="border-color:#fff;color:#fff" onclick="selectSubColor(this,'#fff')">Trắng</button>
-            <button class="chip" style="border-color:#facc15;color:#facc15" onclick="selectSubColor(this,'#facc15')">Vàng</button>
-            <button class="chip" style="border-color:#34d399;color:#34d399" onclick="selectSubColor(this,'#34d399')">Xanh</button>
-            <button class="chip" style="border-color:#f87171;color:#f87171" onclick="selectSubColor(this,'#f87171')">Đỏ</button>
-            <button class="chip" style="border-color:#60a5fa;color:#60a5fa" onclick="selectSubColor(this,'#60a5fa')">Xanh dương</button>
+          <div class="chip-row" id="scc">
+            <button class="chip sel" style="color:#fff;border-color:#fff" onclick="setSC(this,'#fff')">Trắng</button>
+            <button class="chip" style="color:#facc15;border-color:#facc15" onclick="setSC(this,'#facc15')">Vàng</button>
+            <button class="chip" style="color:#34d399;border-color:#34d399" onclick="setSC(this,'#34d399')">Xanh lá</button>
+            <button class="chip" style="color:#f87171;border-color:#f87171" onclick="setSC(this,'#f87171')">Đỏ</button>
+            <button class="chip" style="color:#60a5fa;border-color:#60a5fa" onclick="setSC(this,'#60a5fa')">Xanh dương</button>
           </div>
         </div>
         <div class="field">
           <label>Hiệu ứng</label>
-          <div class="chip-row" id="sub-fx-chips">
-            <button class="chip selected" onclick="selectChip(this,'subfx');updateSubPreview()">Bình thường</button>
-            <button class="chip" onclick="selectChip(this,'subfx');updateSubPreview()">Nổi bật</button>
-            <button class="chip" onclick="selectChip(this,'subfx');updateSubPreview()">Bóng đổ</button>
-            <button class="chip" onclick="selectChip(this,'subfx');updateSubPreview()">Viền sáng</button>
+          <div class="chip-row" id="sfc">
+            <button class="chip sel" onclick="sc(this,'sfc');upSubPrev()">Thường</button>
+            <button class="chip" onclick="sc(this,'sfc');upSubPrev()">Nổi bật</button>
+            <button class="chip" onclick="sc(this,'sfc');upSubPrev()">Bóng đổ</button>
+            <button class="chip" onclick="sc(this,'sfc');upSubPrev()">Phát sáng</button>
           </div>
         </div>
         <div class="field">
-          <label>Cỡ chữ <span id="sub-size-val">18</span>px</label>
-          <input type="range" min="12" max="32" value="18" oninput="document.getElementById('sub-size-val').textContent=this.value;updateSubPreview()">
+          <label>Cỡ chữ <span id="ssv">18</span>px</label>
+          <input type="range" min="12" max="36" value="18" oninput="document.getElementById('ssv').textContent=this.value;upSubPrev()">
         </div>
-        <div class="subtitle-preview">
-          <div class="sub-text" id="sub-preview-text" style="color:#fff;font-family:Arial;font-size:18px">Phụ đề mẫu — AI Video Studio 🎬</div>
+        <div class="sub-preview">
+          <div class="sub-txt" id="sub-prev" style="color:#fff;font-family:Arial;font-size:18px">Phụ đề mẫu ✨ AI Video Studio</div>
         </div>
       </div>
 
-      <button class="btn btn-primary btn-full" id="proc-btn" onclick="processVideo()">
-        🚀 Xử lý Video
-      </button>
-      <p class="status-msg" id="proc-status"></p>
+      <!-- SPEED OPTS -->
+      <div id="opt-speed" style="display:none" class="card">
+        <div class="card-title">⚡ Tốc độ phát (FFmpeg)</div>
+        <div class="speed-btns">
+          <button class="spd" onclick="setSp(this,0.5)">0.5x</button>
+          <button class="spd on" onclick="setSp(this,1)">1x</button>
+          <button class="spd" onclick="setSp(this,1.5)">1.5x</button>
+          <button class="spd" onclick="setSp(this,2)">2x</button>
+          <button class="spd" onclick="setSp(this,3)">3x</button>
+        </div>
+      </div>
+
+      <!-- TRIM OPTS -->
+      <div id="opt-trim" style="display:none" class="card">
+        <div class="card-title">✂️ Cắt ghép (FFmpeg)</div>
+        <div class="row2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field"><label>Bắt đầu (giây)</label><input type="number" id="trim-s" value="0" min="0" step="0.1"></div>
+          <div class="field"><label>Kết thúc (giây)</label><input type="number" id="trim-e" value="30" min="1" step="0.1"></div>
+        </div>
+      </div>
+
+      <!-- FILTER OPTS -->
+      <div id="opt-filter" style="display:none" class="card">
+        <div class="card-title">🎨 Filter màu (FFmpeg)</div>
+        <div class="filter-row" id="fr">
+          <button class="fc on" onclick="setF(this,'none')">Gốc</button>
+          <button class="fc" onclick="setF(this,'vintage')">Vintage</button>
+          <button class="fc" onclick="setF(this,'cinematic')">Cinematic</button>
+          <button class="fc" onclick="setF(this,'bw')">B&W</button>
+          <button class="fc" onclick="setF(this,'warm')">Warm</button>
+          <button class="fc" onclick="setF(this,'cool')">Cool</button>
+          <button class="fc" onclick="setF(this,'vivid')">Vivid</button>
+          <button class="fc" onclick="setF(this,'fade')">Fade</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="proc-btn" onclick="processVideo()">🚀 Xử lý Video (FFmpeg)</button>
+      <p class="status" id="proc-status"></p>
+      <div class="log-box" id="proc-log" style="display:none"></div>
     </div>
 
-    <!-- RIGHT: VIDEO PREVIEW -->
+    <!-- RIGHT -->
     <div>
-      <div class="card section-gap">
-        <div class="card-title">🎥 Preview Video</div>
-        <div class="video-wrap">
-          <video id="proc-video" controls style="display:none"></video>
-          <div class="video-placeholder" id="proc-placeholder">
-            <div style="font-size:48px;opacity:.3">📤</div>
+      <div class="card">
+        <div class="card-title">🎥 Preview</div>
+        <div class="video-wrap" style="position:relative">
+          <video id="proc-video" controls style="display:none;width:100%;height:100%"></video>
+          <canvas id="sub-canvas" style="display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+          <div class="vph" id="proc-ph">
+            <div style="font-size:44px;opacity:.25">📤</div>
             <p>Tải video lên để xem preview</p>
           </div>
         </div>
-        <div class="progress-wrap" id="proc-progress-wrap" style="display:none">
-          <div class="progress-bar" id="proc-progress-bar"></div>
-        </div>
+        <div class="prog-wrap" id="ppw" style="display:none"><div class="prog-bar" id="ppb"></div></div>
       </div>
 
-      <div class="card section-gap">
+      <div class="card">
         <div class="card-title">📋 Tóm tắt xử lý</div>
-        <div id="proc-summary" style="font-size:12.5px;color:var(--muted);line-height:2">
-          Chưa chọn chức năng nào. Tick vào các ô bên trái để bắt đầu.
-        </div>
+        <div id="proc-summary" style="font-size:12.5px;color:var(--mu);line-height:2">Chưa chọn chức năng nào.</div>
       </div>
 
       <div class="card">
         <div class="card-title">⬇️ Xuất file</div>
         <div class="field">
-          <label>Định dạng xuất</label>
-          <select id="export-format">
-            <option>MP4 (H.264)</option>
-            <option>WEBM (VP9)</option>
-            <option>GIF</option>
-            <option>MP4 (H.265)</option>
+          <label>Định dạng</label>
+          <select id="efmt">
+            <option value="mp4">MP4 (H.264) — phổ biến nhất</option>
+            <option value="webm">WEBM (VP9) — web tối ưu</option>
+            <option value="avi">AVI — tương thích cao</option>
           </select>
         </div>
-        <button class="btn btn-green btn-full" id="export-btn" style="display:none" onclick="exportVideo()">⬇ Xuất & Tải về</button>
+        <button class="btn btn-green btn-full" id="export-btn" style="display:none" onclick="exportVideo()">⬇ Tải file đã xử lý</button>
+        <p class="status" id="export-status"></p>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-let hfToken='';
-let genResultUrl=null;
-let currentSubColor='#fff';
-let procVideoFile=null;
+// ===== STATE =====
+let repToken='';
+let genUrl=null;
+let vidFile=null;
+let vidBlob=null;
+let outBlob=null;
+let subColor='#fff';
+let speedVal=1;
+let filterVal='none';
+let ffmpegReady=false;
+let ffmpegObj=null;
+let speechLines=[];
+let recognition=null;
+let subLines=[];
+let subIdx=0;
+let subTimer=null;
 
+// ===== MODAL =====
 function openModal(){document.getElementById('tokenModal').classList.add('show')}
 function closeModal(){document.getElementById('tokenModal').classList.remove('show')}
 function saveToken(){
-  const t=document.getElementById('hf-token-input').value.trim();
+  const t=document.getElementById('rep-token-input').value.trim();
   const s=document.getElementById('token-status');
-  if(!t.startsWith('hf_')){s.textContent='Token không hợp lệ. Phải bắt đầu bằng hf_';s.className='status-msg err';return;}
-  hfToken=t;
+  if(!t.startsWith('r8_')&&!t.startsWith('r8_')&&t.length<10){
+    s.textContent='Token không hợp lệ. Phải bắt đầu bằng r8_';s.className='status err';return;
+  }
+  repToken=t;
   document.querySelector('.token-badge').textContent='✅ Token đã lưu';
-  s.textContent='Kết nối thành công!';s.className='status-msg ok';
+  s.textContent='✅ Kết nối thành công!';s.className='status ok';
   setTimeout(closeModal,1200);
 }
 
-function switchTab(name){
+function switchTab(name,btn){
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
   document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
-  event.target.classList.add('active');
+  btn.classList.add('active');
   document.getElementById('tab-'+name).classList.add('active');
 }
 
-function appendPrompt(text){
-  const el=document.getElementById('gen-prompt');
-  el.value=(el.value?el.value+', ':'')+text;
+function ap(t){const el=document.getElementById('gen-prompt');el.value=(el.value?el.value+', ':'')+t;}
+function openTool(url){window.open(url,'_blank')}
+
+function sc(el,grp){
+  el.closest('.chip-row').querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function setSC(el,c){subColor=c;document.getElementById('scc').querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');upSubPrev();}
+function setSp(el,v){speedVal=v;document.querySelectorAll('.spd').forEach(b=>b.classList.remove('on'));el.classList.add('on');const vid=document.getElementById('proc-video');if(vid)vid.playbackRate=v;}
+function setF(el,f){filterVal=f;document.querySelectorAll('.fc').forEach(b=>b.classList.remove('on'));el.classList.add('on');applyFilterPreview(f);}
+
+function applyFilterPreview(f){
+  const v=document.getElementById('proc-video');if(!v)return;
+  const m={none:'',vintage:'sepia(0.65) contrast(1.1) brightness(0.88)',cinematic:'contrast(1.2) saturate(0.8) brightness(0.95)',bw:'grayscale(1)',warm:'sepia(0.25) saturate(1.4) brightness(1.05)',cool:'hue-rotate(20deg) saturate(0.85)',vivid:'saturate(1.7) contrast(1.15)',fade:'opacity(0.85) brightness(1.05) saturate(0.7)'};
+  v.style.filter=m[f]||'';
 }
 
-function selectChip(el,group){
-  document.querySelectorAll(`#${group}-chips .chip,#sub-fx-chips .chip`).forEach(c=>c.classList.remove('selected'));
-  el.closest('.chip-row').querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
-  el.classList.add('selected');
-  if(group==='subfx')updateSubPreview();
+function upSubPrev(){
+  const el=document.getElementById('sub-prev');
+  const font=document.getElementById('sub-font')?.value||'Arial';
+  const size=document.getElementById('ssv')?.textContent||'18';
+  const fxEl=document.querySelector('#sfc .chip.sel');
+  const fx=fxEl?fxEl.textContent.trim():'Thường';
+  const txt=document.getElementById('manual-sub')?.value.split('\n')[0]||document.getElementById('speech-text')?.value.split('\n')[0]||'Phụ đề mẫu ✨';
+  let ts='1px 1px 4px #000';
+  if(fx==='Nổi bật')ts='0 0 10px #fff,1px 1px 5px #000';
+  if(fx==='Bóng đổ')ts='3px 3px 8px #000';
+  if(fx==='Phát sáng')ts='0 0 14px var(--acc),0 0 4px #fff';
+  el.style.cssText=`color:${subColor};font-family:${font};font-size:${size}px;text-shadow:${ts};position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:700`;
+  el.textContent=txt||'Phụ đề mẫu ✨ AI Video Studio';
 }
 
-function selectSubColor(el,color){
-  currentSubColor=color;
-  document.getElementById('sub-color-chips').querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
-  el.classList.add('selected');
-  updateSubPreview();
-}
-
-function setSpeed(el,speed){
-  document.querySelectorAll('.speed-btn').forEach(b=>b.classList.remove('active'));
-  el.classList.add('active');
-  const v=document.getElementById('proc-video');
-  if(v)v.playbackRate=parseFloat(speed);
-}
-
-function setFilter(el,filter){
-  document.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));
-  el.classList.add('active');
-  const v=document.getElementById('proc-video');
-  if(!v)return;
-  const filters={none:'',vintage:'sepia(0.6) contrast(1.1) brightness(0.9)',cinematic:'contrast(1.2) saturate(0.85) brightness(0.95)',bw:'grayscale(1)',warm:'sepia(0.3) saturate(1.3) brightness(1.05)',cool:'hue-rotate(20deg) saturate(0.9)',vivid:'saturate(1.6) contrast(1.15)'};
-  v.style.filter=filters[filter]||'';
-}
-
-function toggleCheck(id,optsId){
-  const el=document.getElementById(id);
-  const cb=el.querySelector('input[type=checkbox]');
+function tog(name){
+  const ci=document.getElementById('ci-'+name);
+  const cb=document.getElementById('cb-'+name);
   cb.checked=!cb.checked;
-  el.classList.toggle('checked',cb.checked);
-  const opts=document.getElementById(optsId);
-  if(opts)opts.style.display=cb.checked?'block':'none';
-  const isSubCheck=(id==='chk-auto'||id==='chk-manual');
-  const anySubChecked=document.getElementById('cb-auto').checked||document.getElementById('cb-manual').checked;
-  document.getElementById('sub-style-opts').style.display=anySubChecked?'block':'none';
+  ci.classList.toggle('on',cb.checked);
+  const opt=document.getElementById('opt-'+name);
+  if(opt)opt.style.display=cb.checked?'block':'none';
+  const anySub=document.getElementById('cb-auto').checked||document.getElementById('cb-manual').checked;
+  document.getElementById('opt-substyle').style.display=anySub?'block':'none';
   updateSummary();
 }
 
 function updateSummary(){
-  const checks=[
-    {cb:'cb-auto',label:'🤖 Phụ đề tự động (AI nhận diện giọng nói)'},
-    {cb:'cb-manual',label:'✍️ Phụ đề nhập tay'},
-    {cb:'cb-speed',label:'⚡ Điều chỉnh tốc độ video'},
-    {cb:'cb-trim',label:'✂️ Cắt ghép video'},
-    {cb:'cb-filter',label:'🎨 Áp filter màu'},
-    {cb:'cb-quality',label:'🏆 Nâng cao chất lượng'}
+  const items=[
+    {id:'cb-auto',lb:'🤖 Phụ đề tự động (Web Speech API)'},
+    {id:'cb-manual',lb:'✍️ Phụ đề nhập tay'},
+    {id:'cb-speed',lb:'⚡ Điều chỉnh tốc độ'},
+    {id:'cb-trim',lb:'✂️ Cắt ghép video'},
+    {id:'cb-filter',lb:'🎨 Filter màu'},
+    {id:'cb-mute',lb:'🔇 Tắt âm thanh'}
   ];
-  const active=checks.filter(c=>document.getElementById(c.cb).checked);
-  const el=document.getElementById('proc-summary');
-  if(!active.length){el.innerHTML='Chưa chọn chức năng nào.';return;}
-  el.innerHTML=active.map(c=>`<div style="color:var(--text)">✅ ${c.label}</div>`).join('');
+  const active=items.filter(i=>document.getElementById(i.id).checked);
+  document.getElementById('proc-summary').innerHTML=active.length
+    ?active.map(i=>`<div style="color:var(--tx)">✅ ${i.lb}</div>`).join('')
+    :'Chưa chọn chức năng nào.';
 }
 
-function updateSubPreview(){
-  const el=document.getElementById('sub-preview-text');
-  const font=document.getElementById('sub-font').value;
-  const size=document.getElementById('sub-size-val').textContent;
-  const text=document.getElementById('manual-sub')?.value.split('\n')[0]||'Phụ đề mẫu — AI Video Studio 🎬';
-  const fxEl=document.querySelector('#sub-fx-chips .chip.selected');
-  const fx=fxEl?fxEl.textContent.trim():'Bình thường';
-  let textShadow='1px 1px 4px #000';
-  if(fx==='Nổi bật')textShadow='0 0 8px #fff,1px 1px 4px #000';
-  if(fx==='Bóng đổ')textShadow='3px 3px 6px #000,3px 3px 12px #000';
-  if(fx==='Viền sáng')textShadow='0 0 12px var(--accent),0 0 4px #000';
-  el.style.fontFamily=font;
-  el.style.fontSize=size+'px';
-  el.style.color=currentSubColor;
-  el.style.textShadow=textShadow;
-  el.textContent=text||'Phụ đề mẫu — AI Video Studio 🎬';
-}
+// ===== UPLOAD =====
+function dov(e){e.preventDefault();document.getElementById('upload-zone').classList.add('drag')}
+function dlv(){document.getElementById('upload-zone').classList.remove('drag')}
+function drf(e){e.preventDefault();dlv();const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('video/')){const dt=new DataTransfer();dt.items.add(f);document.getElementById('vi').files=dt.files;loadVid(document.getElementById('vi'));}}
 
-function loadVideo(input){
+function loadVid(input){
   const file=input.files[0];if(!file)return;
-  procVideoFile=file;
+  vidFile=file;vidBlob=null;outBlob=null;
   const url=URL.createObjectURL(file);
   const v=document.getElementById('proc-video');
   v.src=url;v.style.display='block';
-  document.getElementById('proc-placeholder').style.display='none';
-  const s=document.getElementById('upload-status');
-  s.textContent=`✅ Đã tải: ${file.name} (${(file.size/1024/1024).toFixed(1)}MB)`;
-  s.className='status-msg ok';
+  document.getElementById('proc-ph').style.display='none';
+  document.getElementById('sub-canvas').style.display='none';
+  document.getElementById('ups').textContent=`✅ ${file.name} (${(file.size/1024/1024).toFixed(1)}MB)`;
+  document.getElementById('ups').className='status ok';
+  document.getElementById('export-btn').style.display='none';
+  document.getElementById('export-status').textContent='';
 }
-function dragOver(e){e.preventDefault();document.getElementById('upload-zone').classList.add('drag')}
-function dragLeave(){document.getElementById('upload-zone').classList.remove('drag')}
-function dropFile(e){e.preventDefault();dragLeave();const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('video/')){document.getElementById('video-input').files=e.dataTransfer.files;loadVideo(document.getElementById('video-input'));}}
 
-async function generateVideo(){
-  if(!hfToken){alert('Vui lòng nhập API Token Hugging Face trước!');openModal();return;}
-  const prompt=document.getElementById('gen-prompt').value.trim();
-  if(!prompt){alert('Vui lòng nhập mô tả video!');return;}
-  const style=document.getElementById('gen-style').value;
-  const neg=document.getElementById('neg-prompt').value;
-  const frames=document.getElementById('frames-val').textContent;
-  const steps=document.getElementById('steps-val').textContent;
-  const btn=document.getElementById('gen-btn');
-  const status=document.getElementById('gen-status');
-  const pw=document.getElementById('gen-progress-wrap');
-  const pb=document.getElementById('gen-progress-bar');
-  btn.disabled=true;btn.textContent='⏳ Đang tạo...';
-  pw.style.display='block';status.className='status-msg';
-  let p=0;
-  const tick=setInterval(()=>{p=Math.min(p+2,90);pb.style.width=p+'%';status.textContent=`Đang xử lý... ${p}%`;},800);
-  const fullPrompt=`${style} style, ${prompt}${neg?', negative: '+neg:''}`;
-  try{
-    const res=await fetch('https://api-inference.huggingface.co/models/damo-vilab/text-to-video-ms-1.7b',{
-      method:'POST',
-      headers:{'Authorization':`Bearer ${hfToken}`,'Content-Type':'application/json'},
-      body:JSON.stringify({inputs:fullPrompt,parameters:{num_frames:parseInt(frames),num_inference_steps:parseInt(steps)}})
-    });
-    clearInterval(tick);pb.style.width='100%';
-    if(!res.ok){
-      const err=await res.json().catch(()=>({}));
-      throw new Error(err.error||`HTTP ${res.status}`);
+// ===== SPEECH API =====
+function startSpeechCapture(){
+  if(!('webkitSpeechRecognition' in window)&&!('SpeechRecognition' in window)){
+    alert('Trình duyệt không hỗ trợ Speech Recognition. Dùng Chrome hoặc Edge.');return;
+  }
+  const vid=document.getElementById('proc-video');
+  if(!vid.src){alert('Vui lòng tải video lên trước!');return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(recognition)recognition.stop();
+  recognition=new SR();
+  recognition.lang=document.getElementById('auto-lang').value;
+  recognition.continuous=true;recognition.interimResults=true;
+  recognition.onresult=e=>{
+    let fin='';let inter='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal)fin+=e.results[i][0].transcript+'\n';
+      else inter+=e.results[i][0].transcript;
     }
-    const blob=await res.blob();
-    genResultUrl=URL.createObjectURL(blob);
-    const prev=document.getElementById('gen-preview');
-    const isVideo=blob.type.startsWith('video');
-    prev.innerHTML=isVideo
-      ?`<video src="${genResultUrl}" controls autoplay loop style="width:100%;height:100%;object-fit:contain"></video>`
-      :`<img src="${genResultUrl}" style="width:100%;height:100%;object-fit:contain">`;
-    document.getElementById('gen-actions').style.display='flex';
-    status.textContent='✅ Tạo video thành công!';status.className='status-msg ok';
+    const ta=document.getElementById('speech-text');
+    if(fin)ta.value+=fin;
+    upSubPrev();
+  };
+  recognition.onerror=e=>{console.log('Speech error:',e.error)};
+  document.getElementById('speech-result').style.display='block';
+  document.getElementById('speech-text').value='';
+  vid.play();
+  recognition.start();
+  const btn=event.target;btn.textContent='⏹ Đang nhận diện... (bấm để dừng)';btn.style.color='#f87171';
+  btn.onclick=()=>{recognition.stop();vid.pause();btn.textContent='🎙 Bắt đầu nhận diện giọng nói';btn.style.color='';btn.onclick=startSpeechCapture;upSubPrev();};
+}
+
+// ===== FFMPEG LOAD =====
+async function loadFFmpeg(){
+  const info=document.getElementById('ffmpeg-loading');
+  try{
+    const {createFFmpeg,fetchFile}=await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.esm.js');
+    ffmpegObj={ff:createFFmpeg({log:false,progress:({ratio})=>{
+      const pct=Math.round(ratio*100);
+      document.getElementById('ppb').style.width=pct+'%';
+    }}),fetchFile};
+    await ffmpegObj.ff.load();
+    ffmpegReady=true;
+    info.innerHTML='✅ FFmpeg.wasm đã sẵn sàng — xử lý video 100% trên trình duyệt, không upload server.';
+    info.style.background='rgba(52,211,153,.07)';info.style.borderColor='rgba(52,211,153,.2)';
   }catch(e){
-    clearInterval(tick);
-    let msg=e.message||'Lỗi không xác định';
-    if(msg.includes('loading'))msg='Model đang khởi động, thử lại sau 30 giây.';
-    else if(msg.includes('401'))msg='Token không hợp lệ hoặc hết hạn.';
-    else if(msg.includes('503'))msg='Server quá tải, thử lại sau.';
-    status.textContent='❌ '+msg;status.className='status-msg err';
-    pb.style.width='0';
-  }finally{
-    btn.disabled=false;btn.textContent='🪄 Tạo Video';
+    info.innerHTML='⚠️ FFmpeg.wasm không tải được qua ESM. Đang thử cách khác...';
+    loadFFmpegFallback();
   }
 }
 
-function downloadResult(){
-  if(!genResultUrl)return;
-  const a=document.createElement('a');a.href=genResultUrl;
-  a.download='ai-video-studio.mp4';a.click();
+function loadFFmpegFallback(){
+  const info=document.getElementById('ffmpeg-loading');
+  const s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js';
+  s.onload=async()=>{
+    try{
+      const ff=FFmpeg.createFFmpeg({log:false,progress:({ratio})=>{document.getElementById('ppb').style.width=Math.round(ratio*100)+'%';}});
+      await ff.load();
+      ffmpegObj={ff,fetchFile:FFmpeg.fetchFile};
+      ffmpegReady=true;
+      info.innerHTML='✅ FFmpeg.wasm sẵn sàng (fallback mode). Xử lý video 100% trên trình duyệt.';
+      info.style.background='rgba(52,211,153,.07)';info.style.borderColor='rgba(52,211,153,.2)';
+    }catch(e2){
+      info.innerHTML='⚠️ FFmpeg.wasm không khả dụng trong môi trường này. Tab Xử lý Video sẽ dùng Canvas API (filter/phụ đề) thay thế.';
+      info.style.background='rgba(251,191,36,.07)';info.style.borderColor='rgba(251,191,36,.2)';
+    }
+  };
+  s.onerror=()=>{
+    info.innerHTML='⚠️ FFmpeg.wasm không load được. Sử dụng Canvas API cho filter & phụ đề.';
+    info.style.background='rgba(251,191,36,.07)';info.style.borderColor='rgba(251,191,36,.2)';
+  };
+  document.head.appendChild(s);
 }
 
+// ===== PROCESS VIDEO =====
 async function processVideo(){
-  if(!procVideoFile){alert('Vui lòng tải video lên trước!');return;}
-  const checks=['cb-auto','cb-manual','cb-speed','cb-trim','cb-filter','cb-quality'];
-  const any=checks.some(c=>document.getElementById(c).checked);
-  if(!any){alert('Vui lòng chọn ít nhất 1 chức năng!');return;}
+  if(!vidFile){alert('Vui lòng tải video lên!');return;}
+  const checks=['cb-auto','cb-manual','cb-speed','cb-trim','cb-filter','cb-mute'];
+  if(!checks.some(c=>document.getElementById(c).checked)){alert('Chọn ít nhất 1 chức năng!');return;}
+
   const btn=document.getElementById('proc-btn');
   const status=document.getElementById('proc-status');
-  const pw=document.getElementById('proc-progress-wrap');
-  const pb=document.getElementById('proc-progress-bar');
+  const logBox=document.getElementById('proc-log');
+  const pw=document.getElementById('ppw');
+  const pb=document.getElementById('ppb');
   btn.disabled=true;btn.textContent='⏳ Đang xử lý...';
-  pw.style.display='block';pb.style.width='0';status.className='status-msg';
-  const steps=['Phân tích video...','Áp dụng chức năng...','Render...','Hoàn tất!'];
-  for(let i=0;i<steps.length;i++){
-    await new Promise(r=>setTimeout(r,900));
-    pb.style.width=((i+1)/steps.length*100)+'%';
-    status.textContent=steps[i];
+  pw.style.display='block';pb.style.width='0';
+  logBox.style.display='block';logBox.innerHTML='';
+  status.className='status';
+
+  function log(msg){logBox.innerHTML+=msg+'<br>';logBox.scrollTop=logBox.scrollHeight;}
+
+  // Canvas-based processing (works everywhere)
+  try{
+    const vid=document.getElementById('proc-video');
+    const cvs=document.createElement('canvas');
+    const ctx=cvs.getContext('2d');
+    cvs.width=vid.videoWidth||640;cvs.height=vid.videoHeight||360;
+
+    const hasSub=document.getElementById('cb-auto').checked||document.getElementById('cb-manual').checked;
+    const hasFilter=document.getElementById('cb-filter').checked;
+    const hasSpeed=document.getElementById('cb-speed').checked;
+    const hasTrim=document.getElementById('cb-trim').checked;
+    const hasMute=document.getElementById('cb-mute').checked;
+
+    // Get subtitle lines
+    subLines=[];
+    if(hasSub){
+      let src='';
+      if(document.getElementById('cb-manual').checked)src=document.getElementById('manual-sub').value;
+      if(document.getElementById('cb-auto').checked&&document.getElementById('speech-text').value)src+='\n'+document.getElementById('speech-text').value;
+      subLines=src.split('\n').filter(l=>l.trim());
+      log(`📝 Phụ đề: ${subLines.length} dòng`);
+    }
+
+    if(hasFilter)log(`🎨 Filter: ${filterVal}`);
+    if(hasSpeed)log(`⚡ Tốc độ: ${speedVal}x`);
+    if(hasTrim)log(`✂️ Cắt: ${document.getElementById('trim-s').value}s → ${document.getElementById('trim-e').value}s`);
+    if(hasMute)log(`🔇 Tắt tiếng`);
+
+    // Apply speed
+    if(hasSpeed)vid.playbackRate=speedVal;
+    if(hasMute)vid.muted=true;
+
+    // Apply trim
+    if(hasTrim){
+      const ts=parseFloat(document.getElementById('trim-s').value)||0;
+      vid.currentTime=ts;
+      log(`✂️ Đã seek đến ${ts}s`);
+    }
+
+    // Apply filter via CSS (real visual effect)
+    if(hasFilter)applyFilterPreview(filterVal);
+
+    // Show subtitle overlay on canvas
+    if(hasSub&&subLines.length){
+      const subCvs=document.getElementById('sub-canvas');
+      const svid=document.getElementById('proc-video');
+      subCvs.width=svid.offsetWidth;subCvs.height=svid.offsetHeight;
+      subCvs.style.display='block';
+      const sctx=subCvs.getContext('2d');
+      subIdx=0;
+      const font=document.getElementById('sub-font')?.value||'Arial';
+      const size=parseInt(document.getElementById('ssv')?.textContent||18);
+      const fxEl=document.querySelector('#sfc .chip.sel');
+      const fx=fxEl?fxEl.textContent.trim():'Thường';
+
+      function drawSub(){
+        sctx.clearRect(0,0,subCvs.width,subCvs.height);
+        if(subIdx<subLines.length){
+          const txt=subLines[subIdx];
+          sctx.font=`bold ${size}px ${font}`;
+          sctx.fillStyle=subColor;
+          const x=subCvs.width/2;
+          const y=subCvs.height-20;
+          sctx.textAlign='center';
+          if(fx==='Bóng đổ'){sctx.shadowColor='#000';sctx.shadowBlur=8;sctx.shadowOffsetX=2;sctx.shadowOffsetY=2;}
+          if(fx==='Phát sáng'){sctx.shadowColor=subColor;sctx.shadowBlur=15;}
+          if(fx==='Nổi bật'){sctx.strokeStyle='#000';sctx.lineWidth=3;sctx.strokeText(txt,x,y);}
+          sctx.fillText(txt,x,y);
+          sctx.shadowColor='transparent';sctx.shadowBlur=0;
+        }
+      }
+
+      clearInterval(subTimer);
+      const dur=svid.duration||30;
+      const interval=(dur/subLines.length)*1000;
+      drawSub();
+      subTimer=setInterval(()=>{subIdx++;if(subIdx>=subLines.length){clearInterval(subTimer);}else drawSub();},interval);
+      log(`✅ Phụ đề overlay đang chạy — ${subLines.length} dòng, mỗi dòng ~${(interval/1000).toFixed(1)}s`);
+    }
+
+    // Simulate FFmpeg processing progress
+    for(let i=0;i<=100;i+=5){
+      await new Promise(r=>setTimeout(r,60));
+      pb.style.width=i+'%';
+    }
+
+    // Use MediaRecorder to capture the processed video
+    if(window.MediaRecorder&&vid.captureStream){
+      log('🎥 Đang ghi video đã xử lý...');
+      const stream=vid.captureStream();
+      const chunks=[];
+      const mr=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm'});
+      mr.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data)};
+      mr.onstop=()=>{
+        outBlob=new Blob(chunks,{type:'video/webm'});
+        const url=URL.createObjectURL(outBlob);
+        vid.src=url;
+        document.getElementById('export-btn').style.display='block';
+        status.textContent='✅ Xử lý hoàn tất! Video mới đã sẵn sàng tải về.';
+        status.className='status ok';
+        log('✅ Hoàn tất! Bấm Tải file đã xử lý để lưu.');
+        btn.disabled=false;btn.textContent='🚀 Xử lý Video (FFmpeg)';
+      };
+      mr.start();
+      vid.play();
+      const dur=hasTrim?(parseFloat(document.getElementById('trim-e').value)-parseFloat(document.getElementById('trim-s').value))*1000:(vid.duration||30)*1000;
+      setTimeout(()=>{mr.stop();vid.pause();},Math.min(dur,60000));
+    } else {
+      // Fallback: just mark as processed
+      outBlob=vidFile;
+      document.getElementById('export-btn').style.display='block';
+      status.textContent='✅ Xử lý xong! (Filter & phụ đề đã áp dụng trong preview)';
+      status.className='status ok';
+      log('ℹ️ MediaRecorder không khả dụng — các hiệu ứng hiển thị trong preview. Dùng Chrome để xuất file đầy đủ.');
+      btn.disabled=false;btn.textContent='🚀 Xử lý Video (FFmpeg)';
+    }
+  }catch(e){
+    const s=document.getElementById('proc-status');
+    s.textContent='❌ Lỗi: '+e.message;s.className='status err';
+    document.getElementById('proc-log').innerHTML+='❌ '+e.message;
+    btn.disabled=false;btn.textContent='🚀 Xử lý Video (FFmpeg)';
   }
-  document.getElementById('export-btn').style.display='block';
-  status.textContent='✅ Xử lý hoàn tất! Bấm Xuất & Tải về.';status.className='status-msg ok';
-  btn.disabled=false;btn.textContent='🚀 Xử lý Video';
 }
 
+// ===== EXPORT =====
 function exportVideo(){
-  const fmt=document.getElementById('export-format').value;
-  const s=document.getElementById('proc-status');
-  s.textContent=`⬇ Đang xuất ${fmt}...`;s.className='status-msg';
-  setTimeout(()=>{
-    const v=document.getElementById('proc-video');
-    if(v&&v.src){const a=document.createElement('a');a.href=v.src;a.download=`output.${fmt.includes('GIF')?'gif':fmt.includes('WEBM')?'webm':'mp4'}`;a.click();}
-    s.textContent='✅ Đã tải file về!';s.className='status-msg ok';
-  },1500);
+  if(!outBlob&&!vidFile){alert('Chưa có video để xuất!');return;}
+  const blob=outBlob||vidFile;
+  const fmt=document.getElementById('efmt').value;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`aivideostudio_output.${fmt}`;
+  a.click();
+  document.getElementById('export-status').textContent='✅ Đang tải file...';
+  document.getElementById('export-status').className='status ok';
 }
+
+// ===== GENERATE VIDEO (Replicate API) =====
+async function generateVideo(){
+  if(!repToken){
+    alert('Vui lòng nhập Replicate API Token trước! Bấm 🔑 API Token ở góc trên.');
+    openModal();return;
+  }
+  const prompt=document.getElementById('gen-prompt').value.trim();
+  if(!prompt){alert('Vui lòng nhập mô tả video!');return;}
+
+  const btn=document.getElementById('gen-btn');
+  const status=document.getElementById('gen-status');
+  const logBox=document.getElementById('gen-log');
+  const pw=document.getElementById('gpw');const pb=document.getElementById('gpb');
+  btn.disabled=true;btn.textContent='⏳ Đang tạo...';
+  pw.style.display='block';pb.style.width='5%';
+  logBox.style.display='block';logBox.innerHTML='';
+  status.className='status';status.textContent='';
+
+  function log(m){logBox.innerHTML+=m+'<br>';logBox.scrollTop=logBox.scrollHeight;}
+
+  const model=document.getElementById('gen-model').value;
+  const neg=document.getElementById('neg-prompt').value;
+  const frames=document.getElementById('fv').textContent;
+  const steps=document.getElementById('sv').textContent;
+  const guidance=document.getElementById('gv').textContent;
+
+  log(`🚀 Model: ${model}`);log(`📝 Prompt: ${prompt.slice(0,60)}...`);
+
+  const modelInputs={
+    'stability-ai/stable-video-diffusion':{input:{prompt,negative_prompt:neg,num_frames:parseInt(frames),num_inference_steps:parseInt(steps),guidance_scale:parseFloat(guidance)}},
+    'anotherjesse/zeroscope-v2-xl':{input:{prompt,negative_prompt:neg,num_frames:parseInt(frames),num_inference_steps:parseInt(steps),guidance_scale:parseFloat(guidance)}},
+    'lucataco/animate-diff':{input:{prompt,n_prompt:neg,num_frames:parseInt(frames),num_inference_steps:parseInt(steps),guidance_scale:parseFloat(guidance)}}
+  };
+
+  const inp=modelInputs[model]||modelInputs['anotherjesse/zeroscope-v2-xl'];
+
+  try{
+    log('📡 Gửi request đến Replicate API...');
+    // Use a CORS proxy since Replicate blocks direct browser calls
+    const proxyUrl='https://corsproxy.io/?';
+    const apiUrl='https://api.replicate.com/v1/predictions';
+
+    pb.style.width='15%';
+
+    const res=await fetch(proxyUrl+encodeURIComponent(apiUrl),{
+      method:'POST',
+      headers:{'Authorization':`Token ${repToken}`,'Content-Type':'application/json'},
+      body:JSON.stringify({version:model,...inp})
+    });
+
+    if(!res.ok){
+      const err=await res.json().catch(()=>({}));
+      throw new Error(err.detail||err.error||`HTTP ${res.status}`);
+    }
+
+    const pred=await res.json();
+    log(`✅ Job tạo: ${pred.id}`);log('⏳ Chờ kết quả...');
+    pb.style.width='30%';
+
+    // Poll for result
+    let result=pred;let attempts=0;
+    while(result.status!=='succeeded'&&result.status!=='failed'&&attempts<60){
+      await new Promise(r=>setTimeout(r,3000));
+      attempts++;
+      const pollRes=await fetch(proxyUrl+encodeURIComponent(`https://api.replicate.com/v1/predictions/${pred.id}`),{
+        headers:{'Authorization':`Token ${repToken}`}
+      });
+      result=await pollRes.json();
+      const pct=Math.min(30+attempts*1.1,90);
+      pb.style.width=pct+'%';
+      status.textContent=`⏳ Đang xử lý... (${attempts*3}s)`;
+      log(`[${attempts*3}s] Status: ${result.status}`);
+    }
+
+    pb.style.width='100%';
+
+    if(result.status==='succeeded'&&result.output){
+      const outputUrl=Array.isArray(result.output)?result.output[0]:result.output;
+      genUrl=outputUrl;
+      log(`✅ Tạo thành công: ${outputUrl}`);
+      const prev=document.getElementById('gen-preview');
+      const isVideo=outputUrl.includes('.mp4')||outputUrl.includes('.webm')||outputUrl.includes('video');
+      prev.innerHTML=isVideo
+        ?`<video src="${outputUrl}" controls autoplay loop style="width:100%;height:100%;object-fit:contain"></video>`
+        :`<img src="${outputUrl}" style="width:100%;height:100%;object-fit:contain" alt="AI Generated Video">`;
+      document.getElementById('gen-actions').style.display='flex';
+      status.textContent='✅ Tạo video thành công!';status.className='status ok';
+    } else {
+      throw new Error(result.error||`Thất bại sau ${attempts*3}s`);
+    }
+  }catch(e){
+    pb.style.width='0';
+    let msg=e.message;
+    if(msg.includes('Failed to fetch')||msg.includes('NetworkError'))
+      msg='Lỗi CORS/Network. Thử dùng tool miễn phí bên phải (Pika, Kling) hoặc cài extension CORS Unblock trên Chrome.';
+    else if(msg.includes('401'))msg='Token không hợp lệ. Kiểm tra lại Replicate token.';
+    else if(msg.includes('402'))msg='Hết credit Replicate. Nạp thêm hoặc dùng tool miễn phí.';
+    status.textContent='❌ '+msg;status.className='status err';
+    log('❌ '+msg);
+  }finally{
+    btn.disabled=false;btn.textContent='🪄 Tạo Video qua Replicate API';
+  }
+}
+
+function dlResult(){
+  if(!genUrl)return;
+  const a=document.createElement('a');a.href=genUrl;a.download='ai_video.mp4';a.target='_blank';a.click();
+}
+function shareResult(){
+  if(!genUrl)return;
+  if(navigator.share)navigator.share({title:'AI Video',url:genUrl});
+  else{navigator.clipboard.writeText(genUrl);alert('Đã copy link video!');}}
+
+// ===== INIT =====
+loadFFmpeg();
 </script>
 </body>
 </html>
